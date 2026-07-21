@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensations Bake and Coffee House — Rahim Yar Khan</title>
+    <meta name="description" content="Cakes, frappes, and late-night sugar cravings in Zamindara, Rahim Yar Khan. Open till 1AM. Dine-in, takeout & delivery.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --espresso: #2a1810;
+            --espresso-deep: #180d08;
+            --cocoa: #3c2617;
+            --cocoa-light: #4d331f;
+            --gold: #d9a441;
+            --gold-light: #f0cb7e;
+            --blush: #e6a79c;
+            --ivory: #f7eee1;
+            --sand: #c9b7a4;
+            --sand-dim: #9c8975;
+            --shadow: 0 20px 50px rgba(10, 5, 2, .45);
+            --ease: cubic-bezier(.22, 1, .36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: var(--espresso);
+            color: var(--ivory);
+            font-family: 'Manrope', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: default;
+        }
+        body {
+            background-image: radial-gradient(circle at 1px 1px, rgba(247, 238, 225, .05) 1px, transparent 0);
+            background-size: 26px 26px;
+        }
+
+        img,
+        svg {
+            display: block;
+            max-width: 100%;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        ul {
+            list-style: none;
+        }
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 clamp(20px, 5vw, 48px);
+        }
+
+        .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            font-size: .72rem;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: .6em;
+            margin-bottom: 1.1rem;
+        }
+        .eyebrow::before {
+            content: "";
+            width: 26px;
+            height: 1px;
+            background: var(--gold);
+            display: inline-block;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            line-height: 1.08;
+            letter-spacing: -.01em;
+            color: var(--ivory);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5em;
+            padding: .95em 1.8em;
+            border-radius: 100px;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: .92rem;
+            border: 1px solid transparent;
+            transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease);
+            white-space: nowrap;
+        }
+        .btn-gold {
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            color: var(--espresso-deep);
+            box-shadow: 0 10px 30px -8px rgba(217, 164, 65, .55);
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 34px -8px rgba(217, 164, 65, .7);
+        }
+        .btn-ghost {
+            background: transparent;
+            border-color: rgba(247, 238, 225, .28);
+            color: var(--ivory);
+        }
+        .btn-ghost:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+            transform: translateY(-3px);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--gold-light);
+            outline-offset: 3px;
+        }
+
+        /* ---------- CUSTOM CURSOR ---------- */
+        #customCursor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(24, 13, 8, .82);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid var(--gold-light);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, .45), 0 0 0 4px rgba(217, 164, 65, .13);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.55);
+            transition: opacity .28s var(--ease), transform .28s var(--ease), left .12s ease-out, top .12s ease-out;
+            will-change: left, top, opacity, transform;
+        }
+        #customCursor.visible {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        #customCursor svg {
+            width: 22px;
+            height: 22px;
+            color: var(--gold-light);
+            flex-shrink: 0;
+        }
+        /* Hide custom cursor on touch devices */
+        @media (hover: none) and (pointer: coarse) {
+            #customCursor {
+                display: none !important;
+            }
+        }
+        @media (max-width: 760px) {
+            #customCursor {
+                display: none !important;
+            }
+        }
+
+        /* ---------- NAV ---------- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 18px 0;
+            transition: background .4s var(--ease), padding .4s var(--ease), border-color .4s var(--ease);
+            border-bottom: 1px solid transparent;
+        }
+        header.scrolled {
+            background: rgba(24, 13, 8, .86);
+            backdrop-filter: blur(14px);
+            padding: 12px 0;
+            border-color: rgba(217, 164, 65, .18);
+        }
+        .nav-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: .7em;
+        }
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+        }
+        .brand-text {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 1.15rem;
+            letter-spacing: .01em;
+        }
+        .brand-text span {
+            display: block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .58rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--sand-dim);
+            font-weight: 400;
+            margin-top: 1px;
+        }
+
+        nav.links {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+        }
+        nav.links a {
+            font-size: .88rem;
+            font-weight: 600;
+            color: var(--sand);
+            position: relative;
+            padding: 4px 0;
+            transition: color .3s;
+        }
+        nav.links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 1px;
+            width: 0;
+            background: var(--gold);
+            transition: width .35s var(--ease);
+        }
+        nav.links a:hover {
+            color: var(--ivory);
+        }
+        nav.links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .burger {
+            display: none;
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .burger span {
+            width: 22px;
+            height: 2px;
+            background: var(--ivory);
+            transition: transform .3s, opacity .3s;
+        }
+
+        .mobile-panel {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            background: var(--espresso-deep);
+            padding: 100px 32px 40px;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .mobile-panel.open {
+            display: flex;
+        }
+        .mobile-panel a {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--ivory);
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 140px 0 90px;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 8%;
+            left: 50%;
+            translate: -50% 0;
+            width: 900px;
+            height: 900px;
+            max-width: 180vw;
+            background: radial-gradient(circle, rgba(217, 164, 65, .22) 0%, rgba(217, 164, 65, .06) 40%, transparent 70%);
+            filter: blur(10px);
+            pointer-events: none;
+        }
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .cup-illustration {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 22px;
+            position: relative;
+        }
+        .steam-path {
+            transform-origin: bottom center;
+            opacity: 0;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .steam-path {
+                animation: steam-rise 3.4s ease-in-out infinite;
+            }
+            .steam-path.s2 {
+                animation-delay: .9s;
+            }
+            .steam-path.s3 {
+                animation-delay: 1.8s;
+            }
+        }
+        @keyframes steam-rise {
+            0% {
+                transform: translateY(0) scaleX(1);
+                opacity: 0;
+            }
+            18% {
+                opacity: .6;
+            }
+            55% {
+                transform: translateY(-11px) scaleX(1.18);
+                opacity: .32;
+            }
+            100% {
+                transform: translateY(-22px) scaleX(.9);
+                opacity: 0;
+            }
+        }
+
+        .hero-eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: .2em;
+            font-size: .7rem;
+            color: var(--gold-light);
+            margin-bottom: 1.3rem;
+        }
+        .hero h1 {
+            font-size: clamp(3.4rem, 10vw, 6.6rem);
+            background: linear-gradient(180deg, var(--ivory) 40%, var(--gold-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero h1+p.sub {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-weight: 500;
+            font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+            color: var(--sand);
+            margin-top: .3rem;
+        }
+        .hero-copy {
+            max-width: 520px;
+            margin: 1.7rem auto 2.4rem;
+            color: var(--sand);
+            font-size: 1.02rem;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.6rem;
+        }
+
+        .chip-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .chip {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .74rem;
+            border: 1px solid rgba(247, 238, 225, .16);
+            background: rgba(247, 238, 225, .04);
+            padding: .55em 1em;
+            border-radius: 100px;
+            color: var(--sand);
+            display: flex;
+            align-items: center;
+            gap: .5em;
+        }
+        .chip strong {
+            color: var(--gold-light);
+        }
+
+        /* ---------- SECTION GENERIC ---------- */
+        section {
+            padding: clamp(70px, 10vw, 130px) 0;
+            position: relative;
+        }
+        .section-head {
+            max-width: 640px;
+            margin-bottom: 3.4rem;
+        }
+        .section-head h2 {
+            font-size: clamp(2rem, 4.2vw, 3rem);
+        }
+        .section-head p {
+            color: var(--sand);
+            margin-top: 1rem;
+            font-size: 1.02rem;
+            max-width: 520px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity .8s var(--ease), transform .8s var(--ease);
+        }
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---------- STORY ---------- */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .story-copy p {
+            color: var(--sand);
+            margin-bottom: 1.1rem;
+            font-size: 1.03rem;
+        }
+        .story-copy p:first-of-type {
+            color: var(--ivory);
+            font-size: 1.15rem;
+        }
+        .badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .5em;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            letter-spacing: .06em;
+            background: rgba(217, 164, 65, .12);
+            border: 1px solid rgba(217, 164, 65, .35);
+            color: var(--gold-light);
+            padding: .5em 1em;
+            border-radius: 100px;
+            margin-bottom: 1.5rem;
+        }
+
+        .receipt {
+            background: var(--cocoa);
+            border: 1px solid var(--cocoa-light);
+            border-radius: 18px;
+            padding: 34px 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        .receipt::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(135deg, transparent 50%, var(--espresso) 50%) 0 0/16px 16px repeat-x,
+                linear-gradient(-135deg, transparent 50%, var(--espresso) 50%) 0 0/16px 16px repeat-x;
+            background-position: 0 0, 8px 0;
+        }
+        .receipt h4 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--sand-dim);
+            font-weight: 500;
+            margin-bottom: 1.4rem;
+            text-align: center;
+        }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .86rem;
+            padding: .7em 0;
+            border-bottom: 1px dashed rgba(247, 238, 225, .14);
+            color: var(--sand);
+        }
+        .receipt-row span:last-child {
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+        .receipt-row:last-child {
+            border-bottom: none;
+        }
+
+        /* ---------- MENU ---------- */
+        .tab-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 2.8rem;
+        }
+        .tab-btn {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            letter-spacing: .03em;
+            background: transparent;
+            border: 1px solid rgba(247, 238, 225, .18);
+            color: var(--sand);
+            padding: .7em 1.3em;
+            border-radius: 100px;
+            transition: all .3s var(--ease);
+        }
+        .tab-btn:hover {
+            border-color: var(--gold);
+            color: var(--ivory);
+        }
+        .tab-btn.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--espresso-deep);
+            font-weight: 600;
+        }
+
+        .menu-panel {
+            display: none;
+        }
+        .menu-panel.active {
+            display: block;
+            animation: fadein .5s var(--ease);
+        }
+        @keyframes fadein {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+        .menu-card {
+            background: var(--cocoa);
+            border: 1px solid var(--cocoa-light);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+            position: relative;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow);
+        }
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            color: var(--gold-light);
+            background: rgba(217, 164, 65, .1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .menu-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+        .menu-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .menu-info h4 {
+            font-size: 1.02rem;
+            font-weight: 600;
+            margin-bottom: .3rem;
+        }
+        .menu-info p {
+            font-size: .84rem;
+            color: var(--sand-dim);
+        }
+        .fave {
+            display: inline-block;
+            margin-top: .5rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .62rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--blush);
+            border: 1px solid rgba(230, 167, 156, .4);
+            padding: .25em .6em;
+            border-radius: 100px;
+        }
+
+        /* ---------- MENU THUMBNAIL ---------- */
+        .menu-thumb {
+            width: 78px;
+            height: 78px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(247, 238, 225, .04);
+            border: 1.5px dashed rgba(247, 238, 225, .18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sand-dim);
+            transition: border-color .35s var(--ease), background .35s var(--ease);
+            position: relative;
+        }
+        .menu-card:hover .menu-thumb {
+            border-color: rgba(217, 164, 65, .45);
+            background: rgba(217, 164, 65, .06);
+        }
+        .menu-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .menu-thumb .thumb-placeholder {
+            width: 26px;
+            height: 26px;
+            opacity: .55;
+            transition: opacity .35s;
+            pointer-events: none;
+        }
+        .menu-card:hover .menu-thumb .thumb-placeholder {
+            opacity: .8;
+        }
+        .menu-thumb .thumb-label {
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            translate: -50% 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .52rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--sand-dim);
+            opacity: 0;
+            transition: opacity .35s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .menu-card:hover .menu-thumb .thumb-label {
+            opacity: .7;
+        }
+
+        .menu-note {
+            margin-top: 2.6rem;
+            font-size: .85rem;
+            color: var(--sand-dim);
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        /* ---------- VIBE ---------- */
+        .vibe-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .vibe-card {
+            background: linear-gradient(160deg, var(--cocoa), var(--espresso-deep));
+            border: 1px solid var(--cocoa-light);
+            border-radius: 16px;
+            padding: 26px 22px;
+            min-height: 190px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform .35s var(--ease);
+        }
+        .vibe-card:hover {
+            transform: translateY(-6px);
+        }
+        .vibe-card .vibe-icon {
+            width: 30px;
+            height: 30px;
+            color: var(--gold);
+            margin-bottom: auto;
+        }
+        .vibe-card h4 {
+            font-size: 1rem;
+            margin-top: 14px;
+        }
+        .vibe-card p {
+            font-size: .82rem;
+            color: var(--sand-dim);
+            margin-top: .4rem;
+        }
+
+        /* ---------- REVIEWS ---------- */
+        .review-scroller {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            scroll-snap-type: x proximity;
+            margin: 0 -4px;
+            padding-left: 4px;
+            padding-right: 4px;
+        }
+        .review-scroller::-webkit-scrollbar {
+            height: 6px;
+        }
+        .review-scroller::-webkit-scrollbar-thumb {
+            background: var(--cocoa-light);
+            border-radius: 10px;
+        }
+        .review-card {
+            scroll-snap-align: start;
+            flex: 0 0 300px;
+            background: var(--cocoa);
+            border: 1px solid var(--cocoa-light);
+            border-radius: 16px;
+            padding: 26px;
+        }
+        .stars {
+            color: var(--gold);
+            font-size: .85rem;
+            letter-spacing: .15em;
+            margin-bottom: 1rem;
+        }
+        .review-card p.quote {
+            font-size: .93rem;
+            color: var(--ivory);
+            margin-bottom: 1.3rem;
+            min-height: 96px;
+        }
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-light), var(--blush));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            color: var(--espresso-deep);
+            font-size: .95rem;
+        }
+        .reviewer-name {
+            font-size: .86rem;
+            font-weight: 700;
+        }
+        .reviewer-meta {
+            font-size: .72rem;
+            color: var(--sand-dim);
+        }
+
+        /* ---------- VISIT ---------- */
+        .visit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: stretch;
+        }
+        .visit-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+        }
+        .info-row {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .info-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: rgba(217, 164, 65, .1);
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .info-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+        .info-row h4 {
+            font-size: .95rem;
+            margin-bottom: .25rem;
+        }
+        .info-row p,
+        .info-row a {
+            font-size: .9rem;
+            color: var(--sand);
+        }
+        .info-row a:hover {
+            color: var(--gold-light);
+        }
+        .service-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: .4rem;
+        }
+        .badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            border: 1px solid rgba(247, 238, 225, .2);
+            padding: .4em .9em;
+            border-radius: 100px;
+            color: var(--sand);
+        }
+        .visit-actions {
+            display: flex;
+            gap: 14px;
+            margin-top: .6rem;
+            flex-wrap: wrap;
+        }
+
+        .map-wrap {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--cocoa-light);
+            box-shadow: var(--shadow);
+            min-height: 340px;
+            position: relative;
+        }
+        .map-wrap iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 340px;
+            border: 0;
+            filter: grayscale(.15) contrast(1.05);
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            border-top: 1px solid var(--cocoa-light);
+            padding: 50px 0 34px;
+        }
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: .7em;
+        }
+        .footer-brand .brand-mark {
+            width: 30px;
+            height: 30px;
+        }
+        footer p {
+            font-size: .82rem;
+            color: var(--sand-dim);
+        }
+        .footer-links {
+            display: flex;
+            gap: 22px;
+        }
+        .footer-links a {
+            font-size: .82rem;
+            color: var(--sand);
+        }
+        .footer-links a:hover {
+            color: var(--gold-light);
+        }
+        .footer-note {
+            margin-top: 26px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(247, 238, 225, .08);
+            font-size: .76rem;
+            color: var(--sand-dim);
+            text-align: center;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 980px) {
+            .vibe-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .story-grid,
+            .visit-grid {
+                grid-template-columns: 1fr;
+            }
+            .map-wrap {
+                order: -1;
+            }
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            }
+            .menu-thumb {
+                width: 64px;
+                height: 64px;
+            }
+        }
+        @media (max-width: 760px) {
+            nav.links {
+                display: none;
+            }
+            .burger {
+                display: flex;
+            }
+            .hero {
+                padding-top: 120px;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .menu-thumb {
+                width: 68px;
+                height: 68px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ CUSTOM CURSOR ============ -->
+    <div id="customCursor" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8h11l-1 9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"/>
+            <path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/>
+            <path d="M9 4c.8.8.8 1.6 0 2.4"/>
+            <path d="M12 3.4c.8.8.8 1.6 0 2.4"/>
+        </svg>
+    </div>
+
+    <!-- ============ NAV ============ -->
+    <header id="siteHeader">
+        <div class="container nav-row">
+            <a href="#home" class="brand">
+                <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="19" stroke="#d9a441" stroke-width="1.4"/>
+                    <path d="M13 24c0 3.9 3.1 7 7 7s7-3.1 7-7v-8H13v8z" stroke="#f0cb7e" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M27 17.5h1.6c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5H27" stroke="#f0cb7e" stroke-width="1.4"/>
+                    <path d="M16.5 10c-.6.8-.6 1.5 0 2.3M20 9.4c-.6.8-.6 1.5 0 2.3M23.5 10c-.6.8-.6 1.5 0 2.3" stroke="#d9a441" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-text">Sensations<span>Bake &amp; Coffee House</span></span>
+            </a>
+
+            <nav class="links">
+                <a href="#story">Story</a>
+                <a href="#menu">Menu</a>
+                <a href="#vibe">Vibe</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#visit">Visit</a>
+            </nav>
+
+            <div class="nav-cta">
+                <a href="tel:+923021555855" class="btn btn-ghost" style="padding:.7em 1.4em;">Call Now</a>
+                <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-panel" id="mobilePanel">
+        <a href="#story">Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#vibe">Vibe</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit</a>
+        <a href="tel:+923021555855" style="color:#d9a441;">Call +92 302 1555855</a>
+    </div>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+        <div class="container hero-inner">
+            <div class="cup-illustration">
+                <svg viewBox="0 0 100 100" fill="none">
+                    <path class="steam-path s1" d="M38 34c-4 5 4 6 0 12" stroke="#f0cb7e" stroke-width="2.4" stroke-linecap="round"/>
+                    <path class="steam-path s2" d="M50 30c-4 5 4 6 0 12" stroke="#f0cb7e" stroke-width="2.4" stroke-linecap="round"/>
+                    <path class="steam-path s3" d="M62 34c-4 5 4 6 0 12" stroke="#f0cb7e" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M28 48h44l-4 22c-.8 6-6 10-12 10H44c-6 0-11.2-4-12-10l-4-22z" stroke="#d9a441" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M72 52h4c4 0 7 3 7 7s-3 7-7 7h-5.5" stroke="#d9a441" stroke-width="2.2"/>
+                    <line x1="24" y1="48" x2="76" y2="48" stroke="#d9a441" stroke-width="2.2"/>
+                </svg>
+            </div>
+            <p class="hero-eyebrow">Zamindara · Rahim Yar Khan</p>
+            <h1>Sensations</h1>
+            <p class="sub">Bake and Coffee House</p>
+            <p class="hero-copy">Fresh cake counters, hand-shaken frappes, and the kind of cheesecake regulars specifically drive back for — open until 1AM for whenever the craving actually hits.</p>
+            <div class="hero-actions">
+                <a href="#menu" class="btn btn-gold">See the Menu</a>
+                <a href="https://www.google.com/maps/place/Sensations+Bake+and+Coffee+House/@28.4280724,70.0097024,11z/data=!4m11!1m2!2m1!1scaffe+near+me!3m7!1s0x39375b973856a5af:0x42a918a189f6b573!8m2!3d28.4280724!4d70.314573!10e9!15sCgxjYWZlIG5lYXIgbWUiA5ABAVoOIgxjYWZlIG5lYXIgbWWSAQtjb2ZmZWVfc2hvcJoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQycGpNV1JyTlVWa1YyUnNUV2t4UlZSdFRUSk9WbVJNVWtjeGMxVnJSUkFC4AEA-gEECF4QQQ!16s%2Fg%2F11m77vc8z2?entry=ttu&g_ep=EgoyMDI2MDcxNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="btn btn-ghost">Get Directions</a>
+            </div>
+            <div class="chip-row">
+                <span class="chip">★ <strong>4.3</strong> (78 reviews)</span>
+                <span class="chip">Rs <strong>1–6,000</strong> per person</span>
+                <span class="chip">Open · closes <strong>1 AM</strong></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section id="story">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-copy reveal">
+                    <span class="badge-tag">"Hidden gem for bakers and coffee lovers" — recent visitor</span>
+                    <p>Tucked into a colony corner near Subway in Zamindara, Sensations has quietly become one of Rahim Yar Khan's favorite dessert stops — the kind of place people call a hidden gem in their reviews and then bring their whole group back to the following week.</p>
+                    <p>It's a cake counter and a coffee bar in one: glass cases of tres leches and tiramisu up front, a drinks menu built for frappe-and-shake weather, and a room regulars keep describing as cozy and aesthetic in the same breath. Dine in, take it to go, or have it delivered — the kitchen runs until 1AM either way.</p>
+                </div>
+                <div class="receipt reveal">
+                    <h4>House Numbers</h4>
+                    <div class="receipt-row"><span>Average rating</span><span>4.3 / 5 ★</span></div>
+                    <div class="receipt-row"><span>Reviews on record</span><span>78</span></div>
+                    <div class="receipt-row"><span>Typical spend</span><span>Rs 1–6,000</span></div>
+                    <div class="receipt-row"><span>Kitchen closes</span><span>1:00 AM</span></div>
+                    <div class="receipt-row"><span>Service</span><span>Dine-in · Takeout · Delivery</span></div>
+                    <div class="receipt-row"><span>Neighborhood</span><span>Zamindara, RYK</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section id="menu">
+        <div class="container">
+            <div class="section-head reveal">
+                <p class="eyebrow">On the Menu</p>
+                <h2>Something for every craving</h2>
+                <p>A shortlist pulled from the counter and the items regulars actually order twice. Ask staff for the full board — the cake case changes with what's fresh.</p>
+            </div>
+
+            <div class="tab-row" id="tabRow">
+                <button class="tab-btn active" data-cat="cakes">Cakes &amp; Bakes</button>
+                <button class="tab-btn" data-cat="donuts">Donuts &amp; Brownies</button>
+                <button class="tab-btn" data-cat="coffee">Cold Coffee &amp; Frappes</button>
+                <button class="tab-btn" data-cat="shakes">Shakes &amp; Smoothies</button>
+                <button class="tab-btn" data-cat="tea">Ice Tea &amp; Specials</button>
+            </div>
+
+            <!-- ===== CAKES ===== -->
+            <div class="menu-panel active" data-panel="cakes">
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12l9-7 9 7"/><path d="M4 12v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6"/><path d="M9 19v-5M15 19v-5" stroke-linecap="round"/></svg></div>
+                        <div class="menu-info"><h4>Three Milk Cake</h4><p>Tres-leches style, soaked and served cold.</p><span class="fave">Fan favorite</span></div>
+                        <div class="menu-thumb">
+                            <img src="3milk.png" alt="Three Milk Cake"> 
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="9" rx="1.5"/><path d="M4 10l3-6h10l3 6"/></svg></div>
+                        <div class="menu-info"><h4>Tiramisu Cake</h4><p>Light, coffee-soaked layers — a regular's top pick.</p><span class="fave">Fan favorite</span></div>
+                        <div class="menu-thumb">
+                            <img src="tremu.png" alt="Tiramisu Cake"> 
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div>
+                        <div class="menu-info"><h4>Classic Cheesecake</h4><p>Rich cream cheese base, the counter's most requested slice.</p></div>
+                        <div class="menu-thumb">
+                             <img src="ches.png" alt="Classic Cheesecake"> 
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h16M6 20V10a6 6 0 0 1 12 0v10"/><path d="M9 10c0-1.5 1-2 3-2s3 .5 3 2" stroke-linecap="round"/></svg></div>
+                        <div class="menu-info"><h4>Chocolate Fudge Cake</h4><p>Dense, dark, and the one most tables order "just to try."</p></div>
+                        <div class="menu-thumb">
+                            <img src="choc.png" alt="Chocolate Fudge Cake">
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c2 2 3 4 3 6a3 3 0 0 1-6 0c0-2 1-4 3-6z"/><path d="M6 21c0-4 2.5-6 6-6s6 2 6 6"/></svg></div>
+                        <div class="menu-info"><h4>Cupcakes &amp; Cut Cake</h4><p>By-the-slice or single-serve, iced fresh each morning.</p></div>
+                        <div class="menu-thumb">
+                            <img src="cupcut.png" alt="Cupcakes & Cut Cake"> 
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="9" width="14" height="11" rx="1.5"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></div>
+                        <div class="menu-info"><h4>Cup Cake</h4><p>Single-cup portion, good for pairing with a hot drink.</p></div>
+                        <div class="menu-thumb">
+                            <img src="cup.png" alt="Cup Cake"> 
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== DONUTS ===== -->
+            <div class="menu-panel" data-panel="donuts">
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.8"/></svg></div>
+                        <div class="menu-info"><h4>Chicken Cheese Donut</h4><p>The savory one everyone recommends first — a signature order.</p><span class="fave">Fan favorite</span></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="chicken-cheese-donut.jpg" alt="Chicken Cheese Donut"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M8 12a4 4 0 0 0 8 0" stroke-linecap="round"/></svg></div>
+                        <div class="menu-info"><h4>Nutella Donut</h4><p>Glazed and hazelnut-filled — a customer favorite by name.</p></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="nutella-donut.jpg" alt="Nutella Donut"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16M9 6v4M15 6v4" stroke-linecap="round"/></svg></div>
+                        <div class="menu-info"><h4>Swiss Brownies</h4><p>Dense, fudgy squares — order ahead for a full tray.</p></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="swiss-brownies.jpg" alt="Swiss Brownies"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="15" cy="14" r="1"/><circle cx="10" cy="15" r="1"/></svg></div>
+                        <div class="menu-info"><h4>Cookies</h4><p>Rotating tray of house cookies, sold by the piece or box.</p></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="cookies.jpg" alt="Cookies"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== COLD COFFEE ===== -->
+            <div class="menu-panel" data-panel="coffee">
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h11l-1 9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17" /></svg></div>
+                        <div class="menu-info"><h4>Mocha Cold Coffee</h4><p>Chocolate and espresso over ice, blended smooth.</p></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="mocha-cold-coffee.jpg" alt="Mocha Cold Coffee"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h11l-1 9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"/><path d="M9 4v3M12 4v3M15 4v3" stroke-linecap="round"/></svg></div>
+                        <div class="menu-info"><h4>Classic Cold Coffee</h4><p>The straightforward order — strong, cold, and a house staple.</p></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="classic-cold-coffee.jpg" alt="Classic Cold Coffee"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 10l3 8h8l3-8H5z"/><path d="M12 10V4M9 6l3-2 3 2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <div class="menu-info"><h4>Caramel Frappe</h4><p>Blended, drizzled, and one of the most repeat-ordered drinks.</p><span class="fave">Fan favorite</span></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="caramel-frappe.jpg" alt="Caramel Frappe"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 10l3 8h8l3-8H5z"/><circle cx="12" cy="6" r="2"/></svg></div>
+                        <div class="menu-info"><h4>Hazelnut Frappe</h4><p>Nutty, blended, and a favorite alongside the caramel version.</p></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="hazelnut-frappe.jpg" alt="Hazelnut Frappe"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 10l3 8h8l3-8H5z"/><path d="M9 6h6" stroke-linecap="round"/></svg></div>
+                        <div class="menu-info"><h4>Chocolate Frappe</h4><p>Rich cocoa base — mixed reviews on intensity, still a top order.</p></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="chocolate-frappe.jpg" alt="Chocolate Frappe"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SHAKES ===== -->
+            <div class="menu-panel" data-panel="shakes">
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3h8l-1 5H9L8 3z"/><path d="M9 8l1.2 12a1.8 1.8 0 0 0 1.8 1.6 1.8 1.8 0 0 0 1.8-1.6L15 8"/></svg></div>
+                        <div class="menu-info"><h4>Nutella Shake</h4><p>Thick shake, hazelnut-chocolate, a most-mentioned pick.</p><span class="fave">Fan favorite</span></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="nutella-shake.jpg" alt="Nutella Shake"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3h8l-1 5H9L8 3z"/><path d="M9 8l1.2 12a1.8 1.8 0 0 0 1.8 1.6 1.8 1.8 0 0 0 1.8-1.6L15 8"/><line x1="9.5" y1="12" x2="14.5" y2="12"/></svg></div>
+                        <div class="menu-info"><h4>Vanilla Shake</h4><p>Simple and classic, best paired with a slice of cake.</p></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="vanilla-shake.jpg" alt="Vanilla Shake"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3h8l-1 5H9L8 3z"/><path d="M9 8l1.2 12a1.8 1.8 0 0 0 1.8 1.6 1.8 1.8 0 0 0 1.8-1.6L15 8"/><path d="M9.5 15c1 .6 4 .6 5 0" stroke-linecap="round"/></svg></div>
+                        <div class="menu-info"><h4>Caramel Ice Cream Shake</h4><p>Ice-cream thick, caramel-forward, a go-to combo order.</p></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="caramel-ice-cream-shake.jpg" alt="Caramel Ice Cream Shake"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c2.5 2.2 4 4.5 4 7a4 4 0 0 1-8 0c0-2.5 1.5-4.8 4-7z"/><path d="M6 21c0-3.3 2.7-5 6-5s6 1.7 6 5"/></svg></div>
+                        <div class="menu-info"><h4>Strawberry Smoothie</h4><p>A menu highlight — fruity, cold, and lighter than the shakes.</p><span class="fave">Fan favorite</span></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="strawberry-smoothie.jpg" alt="Strawberry Smoothie"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TEA / SPECIALS ===== -->
+            <div class="menu-panel" data-panel="tea">
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 5c-1 .8-1 1.6 0 2.4M12 4.4c-1 .8-1 1.6 0 2.4" stroke-linecap="round"/></svg></div>
+                        <div class="menu-info"><h4>Iced Peach Tea</h4><p>Cold-brewed and fruity — a reviewer favorite by name.</p><span class="fave">Fan favorite</span></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="iced-peach-tea.jpg" alt="Iced Peach Tea"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h11l-1 9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9 4c.8.8.8 1.6 0 2.4M12 3.4c.8.8.8 1.6 0 2.4" stroke-linecap="round"/></svg></div>
+                        <div class="menu-info"><h4>Cappuccino</h4><p>Standard hot option for anyone skipping the cold drinks.</p></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="cappuccino.jpg" alt="Cappuccino"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h11l-1 9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/></svg></div>
+                        <div class="menu-info"><h4>Irish Latte</h4><p>Part of the specialty drinks board, listed as a standout.</p></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="irish-latte.jpg" alt="Irish Latte"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 21c0-6 2-9 2-13a3 3 0 0 1 6 0c0 4 2 7 2 13" /><path d="M6 21h12" stroke-linecap="round"/></svg></div>
+                        <div class="menu-info"><h4>Piña Colada</h4><p>Tropical special drink option — worth trying on a first visit.</p></div>
+                        <div class="menu-thumb">
+                            <!-- 🖼 REPLACE: <img src="pina-colada.jpg" alt="Piña Colada"> -->
+                            <svg class="thumb-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <span class="thumb-label">add img</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="menu-note">Prices vary by item and season — call the shop for today's specials and the full board.</p>
+        </div>
+    </section>
+
+    <!-- ============ VIBE ============ -->
+    <section id="vibe">
+        <div class="container">
+            <div class="section-head reveal">
+                <p class="eyebrow">The Vibe</p>
+                <h2>Why people keep coming back</h2>
+            </div>
+            <div class="vibe-grid reveal">
+                <div class="vibe-card">
+                    <svg class="vibe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h16M6 20V10a6 6 0 0 1 12 0v10"/></svg>
+                    <div><h4>Genuinely cozy</h4><p>Reviewers describe it as a warm, aesthetic space built for lingering.</p></div>
+                </div>
+                <div class="vibe-card">
+                    <svg class="vibe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+                    <div><h4>Open till 1AM</h4><p>One of the few dessert spots in RYK still serving well past dinner.</p></div>
+                </div>
+                <div class="vibe-card">
+                    <svg class="vibe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                    <div><h4>Fresh case, daily</h4><p>Cakes and bakes are turned over regularly, not sitting on display.</p></div>
+                </div>
+                <div class="vibe-card">
+                    <svg class="vibe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>
+                    <div><h4>A local hidden gem</h4><p>Called out by name in reviews as an under-the-radar find.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section id="reviews">
+        <div class="container">
+            <div class="section-head reveal">
+                <p class="eyebrow">What Regulars Say</p>
+                <h2>78 reviews, 4.3 stars</h2>
+            </div>
+            <div class="review-scroller reveal">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"The baked goods are fresh, beautifully presented, and taste just as good as they look. The coffee is rich and well-balanced."</p>
+                    <div class="reviewer"><div class="avatar">TN</div><div><div class="reviewer-name">Touqeer Nasir</div><div class="reviewer-meta">2 reviews</div></div></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"The ambiance is absolutely aesthetic. The cheesecake and frappe are an absolute must-try — easily the best in town."</p>
+                    <div class="reviewer"><div class="avatar">HI</div><div><div class="reviewer-name">Hadia Irfan</div><div class="reviewer-meta">1 review</div></div></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"Tried the Caramel Frappe, Hazelnut Frappe, Caramel Ice Cream Shake, and Chicken Cheese Donut — everything was spot on."</p>
+                    <div class="reviewer"><div class="avatar">MA</div><div><div class="reviewer-name">Muhammad Ahmad</div><div class="reviewer-meta">Local Guide · 216 reviews</div></div></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"I specially recommend the three milk cake and the Iced Peach Tea. Anyone visiting RYK must try this place."</p>
+                    <div class="reviewer"><div class="avatar">AN</div><div><div class="reviewer-name">M. Abdullah Nasir</div><div class="reviewer-meta">1 review</div></div></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"If you're looking for a place that feels like a warm hug in pastry form, look no further."</p>
+                    <div class="reviewer"><div class="avatar">AT</div><div><div class="reviewer-name">Awais Tahir</div><div class="reviewer-meta">2 reviews</div></div></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"Lovely experience, lovely ambience. The desserts were out of this world. Recommended."</p>
+                    <div class="reviewer"><div class="avatar">FF</div><div><div class="reviewer-name">Fatima Feroze</div><div class="reviewer-meta">4 reviews</div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section id="visit">
+        <div class="container">
+            <div class="section-head reveal">
+                <p class="eyebrow">Come Say Hi</p>
+                <h2>Find us in Zamindara</h2>
+            </div>
+            <div class="visit-grid">
+                <div class="visit-info reveal">
+                    <div class="info-row">
+                        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+                        <div><h4>Address</h4><p>Near Subway, Zamindara Colony, Rahim Yar Khan, 64200, Pakistan</p></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 6a2 2 0 0 1 2-2z"/></svg></div>
+                        <div><h4>Phone</h4><a href="tel:+923021555855">+92 302 1555855</a></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+                        <div><h4>Hours</h4><p>Open daily · closes 1:00 AM</p></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+                        <div><h4>Service</h4>
+                            <div class="service-badges"><span class="badge">Dine-in</span><span class="badge">Takeout</span><span class="badge">Delivery</span></div>
+                        </div>
+                    </div>
+                    <div class="visit-actions">
+                        <a href="https://www.google.com/maps/place/Sensations+Bake+and+Coffee+House/@28.4280724,70.0097024,11z/data=!4m11!1m2!2m1!1scaffe+near+me!3m7!1s0x39375b973856a5af:0x42a918a189f6b573!8m2!3d28.4280724!4d70.314573!10e9!15sCgxjYWZlIG5lYXIgbWUiA5ABAVoOIgxjYWZlIG5lYXIgbWWSAQtjb2ZmZWVfc2hvcJoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQycGpNV1JyTlVWa1YyUnNUV2t4UlZSdFRUSk9WbVJNVWtjeGMxVnJSUkFC4AEA-gEECF4QQQ!16s%2Fg%2F11m77vc8z2?entry=ttu&g_ep=EgoyMDI2MDcxNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="btn btn-gold">Get Directions</a>
+                        <a href="tel:+923021555855" class="btn btn-ghost">Call to Order</a>
+                    </div>
+                </div>
+                <div class="map-wrap reveal">
+                    <iframe src="https://maps.google.com/maps?q=Sensations%20Bake%20and%20Coffee%20House%2C%20Zamindara%2C%20Rahim%20Yar%20Khan%2C%20Pakistan&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map location of Sensations Bake and Coffee House"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <div class="container">
+            <div class="footer-row">
+                <div class="footer-brand">
+                    <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="19" stroke="#d9a441" stroke-width="1.4"/>
+                        <path d="M13 24c0 3.9 3.1 7 7 7s7-3.1 7-7v-8H13v8z" stroke="#f0cb7e" stroke-width="1.4" stroke-linejoin="round"/>
+                    </svg>
+                    <div><div class="brand-text">Sensations</div></div>
+                </div>
+                <div class="footer-links">
+                    <a href="#menu">Menu</a>
+                    <a href="#reviews">Reviews</a>
+                    <a href="#visit">Visit</a>
+                    <a href="tel:+923021555855">+92 302 1555855</a>
+                </div>
+            </div>
+            <p class="footer-note">Sensations Bake and Coffee House · Zamindara, Rahim Yar Khan · Menu highlights and reviews reflect what's featured on Google — always call ahead for daily specials.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky header
+        const header = document.getElementById('siteHeader');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // Mobile menu
+        const burger = document.getElementById('burgerBtn');
+        const panel = document.getElementById('mobilePanel');
+        burger.addEventListener('click', () => {
+            const open = panel.classList.toggle('open');
+            burger.setAttribute('aria-expanded', open);
+        });
+        panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            panel.classList.remove('open');
+            burger.setAttribute('aria-expanded', false);
+        }));
+
+        // Menu tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.menu-panel');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabPanels.forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelector(`.menu-panel[data-panel="${btn.dataset.cat}"]`).classList.add(
+                    'active');
+            });
+        });
+
+        // Scroll reveal
+        const revealEls = document.querySelectorAll('.reveal');
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+            revealEls.forEach(el => el.classList.add('in-view'));
+        } else if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            revealEls.forEach(el => io.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('in-view'));
+        }
+
+        // ============ CUSTOM CURSOR ============
+        const customCursor = document.getElementById('customCursor');
+        const menuCards = document.querySelectorAll('.menu-card');
+
+        // Only enable custom cursor on non-touch devices
+        const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        const isSmallScreen = window.matchMedia('(max-width: 760px)').matches;
+
+        if (!isTouchDevice && !isSmallScreen && customCursor) {
+            let cursorX = 0;
+            let cursorY = 0;
+            let currentX = 0;
+            let currentY = 0;
+            let isOverMenu = false;
+            let rafId = null;
+
+            // Track mouse position globally
+            document.addEventListener('mousemove', (e) => {
+                cursorX = e.clientX;
+                cursorY = e.clientY;
+            });
+
+            // Show cursor on menu card hover
+            menuCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    isOverMenu = true;
+                    customCursor.classList.add('visible');
+                    // Immediately snap to current mouse position
+                    customCursor.style.left = cursorX + 'px';
+                    customCursor.style.top = cursorY + 'px';
+                    currentX = cursorX;
+                    currentY = cursorY;
+                    if (!rafId) animateCursor();
+                });
+                card.addEventListener('mouseleave', () => {
+                    isOverMenu = false;
+                    customCursor.classList.remove('visible');
+                });
+            });
+
+            function animateCursor() {
+                if (!isOverMenu && !customCursor.classList.contains('visible')) {
+                    rafId = null;
+                    return;
+                }
+                // Smooth lerp toward mouse
+                const lerpFactor = 0.28;
+                currentX += (cursorX - currentX) * lerpFactor;
+                currentY += (cursorY - currentY) * lerpFactor;
+                customCursor.style.left = currentX + 'px';
+                customCursor.style.top = currentY + 'px';
+                rafId = requestAnimationFrame(animateCursor);
+            }
+
+            // Also show cursor when hovering over the tab buttons (optional nice touch)
+            const tabBtnsAll = document.querySelectorAll('.tab-btn');
+            tabBtnsAll.forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    isOverMenu = true;
+                    customCursor.classList.add('visible');
+                    customCursor.style.left = cursorX + 'px';
+                    customCursor.style.top = cursorY + 'px';
+                    currentX = cursorX;
+                    currentY = cursorY;
+                    if (!rafId) animateCursor();
+                });
+                btn.addEventListener('mouseleave', () => {
+                    isOverMenu = false;
+                    customCursor.classList.remove('visible');
+                });
+            });
+        } else if (customCursor) {
+            // Hide cursor entirely on touch/small screens
+            customCursor.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
